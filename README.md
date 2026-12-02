@@ -1,2 +1,2 @@
 # Buto-deck
-a plug in for akatsubaki emu that enables droiddeck capabilities 
+a plug in for akatsubaki emu that enables droiddeck and ideck capabilities 
