@@ -10,6 +10,20 @@ The importer must validate the ZIP signature and central directory, enforce arch
 
 See [AKATSUBAKIPI format specification](docs/AKATSUBAKIPI-FORMAT.md) for the proposed version 1 archive layout, manifest, validation pipeline, iOS execution constraints, lifecycle rules, error codes, and conformance tests.
 
+## Integration roadmap
+
+The project roadmap now covers a broader modular gaming and device-integration ecosystem:
+
+- **CPU and Windows compatibility:** Madeira FEXCore, Madeira Wine ARM64EC and madeira-d3d12.
+- **Graphics and shaders:** MoltenVK, SPIRV-Cross and ANGLE.
+- **Deck interface and input:** DroidDeck, iDeck and AntiMicroX.
+- **XR and tracking:** OpenXR SDK, WiVRn and OpenVINS.
+- **Streaming and device tooling:** Sunshine and Android Debug Bridge (ADB).
+
+These are proposed upstream evaluations and integration targets, not currently bundled or working features. The plan defines component boundaries, phased implementation, platform suitability, licensing/security admission gates and acceptance criteria.
+
+See the **[full integration plan](docs/plan.md)** for the component-by-component roadmap and implementation checklist.
+
 ## Implementation status
 
-The package format is specified as a proposal. The importer, manifest validator, capability registry, package signing/trust model, installation UI, and runtime plugin activation are not yet implemented. Do not advertise package installation as working until those components and the conformance tests are implemented.
+The `.akatsubakiPI` package format is specified as a proposal. The importer, manifest validator, capability registry, package signing/trust model, installation UI, and runtime plugin activation are not yet implemented. The upstream integrations listed in the roadmap are also planned work; no implementation, build, release artifact or physical-device validation is claimed. Do not advertise package installation or these integrations as working until their respective implementations and acceptance tests are complete.
