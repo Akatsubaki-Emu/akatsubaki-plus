@@ -158,6 +158,43 @@ No licence compatibility is implied by this plan. The following checks are manda
 - Preserve all upstream copyright and licence notices. Do not relicense third-party code or omit source/relinking obligations where applicable.
 - If an incompatible component is useful only as a protocol reference, design reference or external tool, document that boundary and do not copy/link its code.
 
+## 5A. Expanded licence and platform routing
+
+The following inventory consolidates additional candidates evaluated for the standalone app and Plus. **Plus is a feature/adapter roadmap, not a licence workaround.** A component incompatible with the GPL-2.0-only host cannot be made compatible merely by putting it in an `.akatsubakiPI` archive, loading it dynamically, placing it in another repository, or calling it a plugin. Do not bundle or distribute incompatible code with the host until a qualified review establishes a valid independent permission and distribution arrangement.
+
+| Project / component | Licence/platform screening | Plus disposition |
+|---|---|---|
+| Madeira FEXCore pinned fork | GPL-3.0-or-later changes in pinned core; not cleared for GPL-2.0-only host | Research/provenance record only. Do not ship as plugin payload. Use a separately audited clean MIT FEXCore baseline for the base-app candidate. |
+| Madeira Wine ARM64EC | LGPL-2.1-or-later may be compatible, but fork, ABI support and dependency closure are not verified | Conditional Windows compatibility research; require exact commit/file audit and LGPL compliance before distribution. |
+| madeira-d3d12 | GPL-3-affected fork material / source closure not cleared | Research-only; no bundled plugin payload under current host policy. |
+| MoltenVK | Apache-2.0 | Excluded from combined GPL-2.0-only distribution under current policy. External reference only until permission or a compatible alternative is established. |
+| SPIRV-Cross | Apache-2.0 | External shader-tooling reference only; no bundled or linked payload with the GPL-2.0-only host. |
+| ANGLE BSD-3-Clause core | Compatible licence family where the complete selected closure is BSD-compatible | Prefer compatible core candidate in the base-app matrix. Plus may hold UI/configuration adapters only; exclude Apache-2.0 and other incompatible third-party components. |
+| ANGLE Apache-2.0 components | Apache-2.0 | Keep outside combined GPL-2.0-only distribution; a subset label is not blanket licence clearance. |
+| DroidDeck / iDeck | Fork-specific licensing, Android/Linux assumptions and overlap with host UI | Evaluate reusable UI concepts and individually cleared files; no wholesale import. Keep one overlay/navigation system and one input event pipeline. |
+| AntiMicroX | GPL-3.0-or-later | Do not bundle its code with the host. Consider independently implemented compatible controller mapping or protocol/behavior research. |
+| OpenXR SDK | Apache-2.0; SDK alone is not an XR runtime | External API/reference research only under current host policy. A real runtime and target-platform support are separate requirements. |
+| WiVRn | Platform assumptions and GPL-3-affected distribution review required | Optional external XR streaming/client interoperability research; do not assume Linux/Android stack is an iOS client. |
+| OpenVINS | GPL-3-affected candidate and sensor/platform constraints | External research only; no GPL-3 code in host. Independent tracking requires camera/IMU permission, calibration and timestamp validation. |
+| Sunshine | GPL-3.0-affected host/server project and desktop-oriented responsibilities | Treat as external streaming host/service; do not embed server into iOS process or bundle incompatible code. |
+| ADB | Apache-2.0 | External user-installed Android platform-tools workflow only under current host policy; do not bundle its implementation. Use explicit pairing and command allowlists. |
+| KosmicKrisp | macOS Apple Silicon / Metal 4 implementation; no established iOS backend | Research/reference only; not an iOS plugin target until upstream supports iOS and exact files are cleared. |
+| Mesa Softpipe | Mixed per-file licensing; compatible files require exact selection | Potential software-rendering adapter; test iOS build feasibility and disable LLVM JIT paths if a no-JIT renderer is required. |
+| Mesa LLVMpipe / Lavapipe | Mixed Mesa licensing plus LLVM/JIT dependencies | Research-only until exact source/dependency closure, executable-memory model and iOS performance are proven. |
+| Mesa / Zink | Mixed per-file licensing; requires host Vulkan implementation | Conditional graphics research; Zink is not Vulkan-on-Metal and does not solve the MoltenVK licence gate. |
+| TinyGL | MIT on reviewed upstream; fork identity and iOS support need confirmation | Optional low-feature software-renderer research; not a replacement for Metal. |
+| virglrenderer | MIT project licence; Mesa-derived files and graphics dependencies need review | Candidate for QEMU virtual-GPU route, but not a native Metal renderer or ready iOS backend. |
+| OpenXR + WiVRn + OpenVINS | SDK, runtime, transport and tracking are distinct components | No single XR plugin is sufficient. Require a real runtime/client, sensor permissions, frame/pose timing and hardware validation. |
+| Sunshine + ADB | External host/server and external-device tooling | Keep as separate opt-in network/device services with authentication, pairing, consent and command restrictions. |
+
+### Component-family candidates already assigned to the standalone app matrix
+
+MIR, QBE, sljit, AsmJit, Capstone, Keystone, blink, libjit, lightrec, libdrc, Musashi, SDL2/SDL3, libslirp and zstd are recorded in the Akatsubaki Emu GPL-2.0-only component matrix as candidate libraries or tools. Plus should consume only host-published, versioned capabilities; it must not vendor a second copy or create competing CPU, graphics, input, network or storage managers.
+
+`[[clang::musttail]]` is a project-authored interpreter technique, not an upstream plugin. Apple `csops`, `CS_DEBUGGED`, EAGL and other SDK interfaces are platform APIs, not redistributable third-party libraries. A `stikdebug://` URL handoff is distinct from copying or bundling any external StikJIT implementation.
+
+**Repository licensing note:** no root `LICENSE` file was present in the inspected Akatsubaki Plus main tree. This roadmap does not grant a licence to Plus source or third-party payloads. Before distributing Plus source or packages, the repository owner must declare the intended project licence and preserve every third-party licence independently.
+
 ## 6. Cross-cutting security and quality requirements
 
 - Pin immutable commits and produce reproducible dependency manifests and build inputs.
