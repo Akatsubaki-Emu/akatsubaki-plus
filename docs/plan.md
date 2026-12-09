@@ -13,7 +13,7 @@ Bring the following upstream projects and component families into one coherent, 
 - madeira-d3d12
 - MoltenVK
 - SPIRV-Cross
-- ANGLE
+- ANGLE (Apache-2.0-licensed parts only)
 - DroidDeck
 - iDeck
 - AntiMicroX
@@ -34,7 +34,7 @@ The intended result is a modular gaming, compatibility, controller, streaming an
 | madeira-d3d12 | D3D12 compatibility/translation work | Separate D3D12 backend; validate API coverage and its exact relationship to Wine, Vulkan and Metal |
 | MoltenVK | Vulkan-to-Metal implementation | Vulkan backend candidate; Apple-platform feature/extension coverage and licence gate |
 | SPIRV-Cross | SPIR-V reflection and shader translation/cross-compilation | Shader toolchain/library used by the graphics backend; preserve source-language and resource-layout semantics |
-| ANGLE | OpenGL ES / EGL compatibility layer | Optional graphics API frontend; audit enabled backends and complete dependency closure |
+| ANGLE (Apache-2.0-licensed parts only) | OpenGL ES / EGL compatibility layer | Evaluate only the specifically identified Apache-2.0-licensed components; keep the enabled backend/dependency closure explicit and isolated from incompatible GPL-2.0-only combined distribution unless separately approved |
 | DroidDeck | Deck-style launcher, overlay and handheld-oriented UX/components | Reuse eligible UI/input components through a documented adapter; do not fork or duplicate existing app navigation |
 | iDeck | Deck-style interface and device interaction components | Evaluate alongside DroidDeck; select reusable non-overlapping components rather than maintaining two competing UI stacks |
 | AntiMicroX | Controller-to-keyboard/mouse mapping and profiles | Input mapping adapter; reuse the existing host input/event routing and preserve press/release lifecycle |
@@ -136,7 +136,8 @@ No licence compatibility is implied by this plan. The following checks are manda
 - Madeira FEXCore: verify the exact commit and all Madeira modifications. The main Akatsubaki application has been documented as GPL-2.0-only; GPL-3.0-or-later changes in a FEXCore tree are a hard distribution gate unless a valid, reviewed alternative permission or isolation design exists. A separate archive or plugin extension does not automatically cure combined-work compatibility.
 - Madeira Wine ARM64EC and madeira-d3d12: audit each repository and every submodule/file exception independently. Do not infer licence from the Wine name or another upstream fork.
 - MoltenVK: Apache-2.0 is a separate compatibility gate for a GPL-2.0-only combined application. Do not link or bundle it into that application until the exact distribution arrangement is reviewed and approved.
-- SPIRV-Cross and ANGLE: verify exact upstream licences and the enabled transitive dependency closure, including generated code and optional backends.
+- SPIRV-Cross: verify the exact upstream licence and enabled transitive dependency closure, including generated code.
+- ANGLE: select only the specifically identified Apache-2.0-licensed parts requested for evaluation; inventory their file-level licences and complete dependency closure. Apache-2.0 components must remain outside a GPL-2.0-only combined distribution unless qualified review establishes a valid separate permission or distribution boundary. Do not assume that selecting only some ANGLE components makes the combined application licence-compatible.
 - DroidDeck/iDeck, AntiMicroX, OpenXR SDK, WiVRn, OpenVINS, Sunshine and ADB: record their exact licence, notices, patents, bundled dependencies and redistribution obligations individually.
 - Preserve all upstream copyright and licence notices. Do not relicense third-party code or omit source/relinking obligations where applicable.
 - If an incompatible component is useful only as a protocol reference, design reference or external tool, document that boundary and do not copy/link its code.
@@ -162,7 +163,7 @@ No licence compatibility is implied by this plan. The following checks are manda
 - [ ] Madeira Wine ARM64EC PE/ABI compatibility fixtures complete
 - [ ] madeira-d3d12 API and backend decision verified
 - [ ] SPIRV-Cross shader conformance tests complete
-- [ ] ANGLE backend and dependency closure approved
+- [ ] ANGLE Apache-2.0 component selection, dependency closure and GPL-2.0-only distribution boundary approved
 - [ ] MoltenVK target-device feature and licence gates approved
 - [ ] Sunshine interoperability and secure streaming lifecycle tested
 - [ ] ADB pairing, permissions and command policy tested
