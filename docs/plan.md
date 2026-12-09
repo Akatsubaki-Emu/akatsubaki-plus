@@ -22,6 +22,7 @@ Bring the following upstream projects and component families into one coherent, 
 - OpenVINS
 - Sunshine
 - ADB (Android Debug Bridge)
+- Optional ARM64e host-capability and pointer-authentication diagnostics plugin
 
 The intended result is a modular gaming, compatibility, controller, streaming and XR ecosystem. This is an integration plan, not a commitment to bundle every upstream project into the iOS app. Each component must first pass platform, architecture, licence, security and maintenance review.
 
@@ -43,6 +44,7 @@ The intended result is a modular gaming, compatibility, controller, streaming an
 | OpenVINS | Visual-inertial odometry and pose estimation | Optional tracking subsystem; isolate camera/sensor access, calibration and pose timestamps |
 | Sunshine | Game-streaming host/server interoperability | Remote-streaming host integration; do not assume the iOS app can or should host Sunshine |
 | ADB | Android device discovery, debugging and file/command bridge | Optional external-device tooling; isolate transport and command permissions, and do not bundle an unrestricted shell |
+| ARM64e capability plugin | Optional host capability reporting, PAC-aware diagnostics and configuration for explicitly exposed host APIs | Declarative `.akatsubakiPI` plugin only; no ABI conversion, downloaded native code or dependency from the standalone host app |
 
 ## 3. Target architecture
 
@@ -54,6 +56,20 @@ Keep the following layers independent and connected through narrow, versioned in
 4. **Input and deck UX:** DroidDeck/iDeck contribute reusable interface and handheld interaction ideas/components. AntiMicroX contributes mapping concepts. Route all input through one canonical event pipeline with focus, cancellation, disconnect and cleanup semantics.
 5. **XR and tracking:** OpenXR SDK defines API contracts; a functioning runtime is still required. WiVRn is a candidate transport/streaming path. OpenVINS is an optional pose-estimation component, not a substitute for OpenXR runtime/device integration.
 6. **Streaming and external devices:** Sunshine interoperability and ADB are separate optional services. Keep host/server responsibilities outside the iOS guest process where appropriate; use explicit pairing, authentication and user consent.
+
+### ARM64e capability plugin boundary
+
+The ARM64e work belongs in the optional Akatsubaki Plus plugin layer, not as a prerequisite or replacement for Akatsubaki Emu/Kenran Butō.
+
+- The current app's generated `project.yml` sets `ARCHS: arm64`. Keep that as the supported app ABI unless a separately verified Apple toolchain, signing and distribution path authorises another target. Do not infer an `arm64e` app slice from the device CPU's pointer-authentication hardware.
+- Treat ARM64e/PAC as a host ABI and platform-interoperability concern, distinct from the guest x86-64-to-ARM64 translator. Do not route x86-64 guest instructions through an ARM64e-specific guest ISA.
+- The optional plugin may report host capability/version information, expose diagnostics, select configuration for capabilities already compiled into the signed host app, and explain why a capability is unavailable.
+- The plugin must not convert the host process ABI, inject or download executable code, patch signed binaries, bypass code signing, or assume that a package can add an `arm64e` architecture slice at runtime.
+- Any PAC-aware native implementation, pointer-authentication intrinsic or architecture-specific code must be compiled and linked into a compatible signed host build under Apple's supported toolchain and distribution rules. The plugin can only negotiate an existing host API.
+- Keep the normal `arm64` interpreter and AOT fallback operational when the plugin is absent, invalid, outdated or incompatible. No guest workload may require the plugin.
+- Until the package importer and bridge support activation, the proposed plugin remains quarantined/inactive; do not claim it is installable or operational.
+
+**Acceptance tests:** plugin absent versus present; host API/version mismatch; PAC capability unavailable; malformed or over-privileged manifest; no native payload execution; safe fallback to the standalone `arm64` path; and host-build verification for any PAC-aware native code.
 
 ## 4. Phased implementation order
 
@@ -155,6 +171,7 @@ No licence compatibility is implied by this plan. The following checks are manda
 
 ## 7. Tracking checklist
 
+- [ ] ARM64e capability plugin remains optional, declarative and compatible with the standalone ARM64 host
 - [ ] Exact upstream repositories, commits and licences recorded for all named components
 - [ ] Dependency graph and platform matrix reviewed
 - [ ] DroidDeck/iDeck component selection documented
