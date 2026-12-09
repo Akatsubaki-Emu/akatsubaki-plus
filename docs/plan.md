@@ -38,8 +38,8 @@ The intended result is a modular gaming, compatibility, controller, streaming an
 | MoltenVK | Vulkan-to-Metal implementation | Vulkan backend candidate; Apple-platform feature/extension coverage and licence gate |
 | SPIRV-Cross | SPIR-V reflection and shader translation/cross-compilation | Shader toolchain/library used by the graphics backend; preserve source-language and resource-layout semantics |
 | ANGLE (Apache-2.0-licensed parts only) | OpenGL ES / EGL compatibility layer | Evaluate only the specifically identified Apache-2.0-licensed components; keep the enabled backend/dependency closure explicit and isolated from incompatible GPL-2.0-only combined distribution unless separately approved |
-| DroidDeck | Deck-style launcher, overlay and handheld-oriented UX/components | Reuse eligible UI/input components through a documented adapter; do not fork or duplicate existing app navigation |
-| iDeck | Deck-style interface and device interaction components | Evaluate alongside DroidDeck; select reusable non-overlapping components rather than maintaining two competing UI stacks |
+| DroidDeck | GPL-3.0-only for project-authored source; each bundled component keeps its own licence | Plus-only source/reference candidate; do not wholesale port the Android app. Select only individually cleared components and preserve payload licences. |
+| iDeck | GPL-3.0-or-later for iDeck-authored additions, Madeira Converter Exception only where granted; imported upstream files retain original licences | Plus-only for authored additions; individually re-evaluate upstream files and select non-overlapping components rather than maintaining two UI stacks. |
 | AntiMicroX | Controller-to-keyboard/mouse mapping and profiles | Input mapping adapter; reuse the existing host input/event routing and preserve press/release lifecycle |
 | OpenXR SDK | OpenXR API/runtime integration contracts | XR API layer; SDK presence alone is not an OpenXR runtime |
 | WiVRn | Wireless PC-VR streaming/client ecosystem | Optional XR transport/backend; validate protocol, latency, codecs, discovery and platform support |
