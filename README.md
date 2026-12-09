@@ -1,4 +1,4 @@
-# Buto-deck
+# akatsubaki plus (formerly butō deck)
 
 A plugin project for Akatsubaki Emu that enables DroidDeck and iDeck capabilities. Akatsubaki Emu remains the standalone host application; this repository contains optional extensions and does not replace or fork the core runtime.
 
