@@ -2,6 +2,14 @@
 
 A plugin project for Akatsubaki Emu that enables DroidDeck and iDeck capabilities. Akatsubaki Emu remains the standalone host application; this repository contains optional extensions and does not replace or fork the core runtime.
 
+## Licence
+
+Akatsubaki Plus's original project code is licensed under the **GNU General Public License, version 3 or (at your option) any later version** (**GPL-3.0-or-later**). The complete licence text is in [LICENSE](LICENSE).
+
+This project licence applies only to material that Akatsubaki Plus contributors are authorised to license. Third-party components retain their own licences, copyright notices, patent terms and redistribution obligations; this repository does not relicense them.
+
+Akatsubaki Emu remains a separate GPL-2.0-only host project. Licensing Plus under GPL-3.0-or-later does not change the host's licence or automatically make a Plus component distributable as part of, or loadable by, that host. Any combined plugin/host distribution requires a separate compatibility review; a separate repository or `.akatsubakiPI` archive is not by itself a legal separation.
+
 ## Standalone host boundary
 
 Akatsubaki Emu and its Kenran Butō runtime remain independently usable without Akatsubaki Plus or any third-party plugin. Plugins may add optional interfaces, diagnostics, configuration and host-approved capabilities, but they must not become prerequisites for importing or launching guests.
@@ -28,7 +36,7 @@ The project roadmap covers a modular gaming and device-integration ecosystem:
 - **Streaming and device tooling:** Sunshine and Android Debug Bridge (ADB).
 - **Additional runtime/graphics research:** KosmicKrisp, TinyGL, Softpipe, LLVMpipe, Lavapipe, Zink, virglrenderer, and optional CPU/compiler libraries including MIR, QBE, sljit, AsmJit, Capstone, Keystone, blink, libjit, lightrec, libdrc and Musashi.
 
-These are proposed evaluations, not bundled or working features. **A plugin is not a licence workaround:** components incompatible with the standalone GPL-2.0-only host must remain external/reference-only unless a qualified review establishes a valid independent distribution arrangement. The plan distinguishes licence compatibility from iOS platform support and records the required provenance, security and acceptance gates.
+These are proposed evaluations, not bundled or working features. Plus's own code is GPL-3.0-or-later, so GPL-3-compatible and Apache-2.0 components may be evaluated for an independently distributed Plus work after exact source and dependency review. **A plugin is not a licence workaround:** the standalone Akatsubaki Emu host remains GPL-2.0-only, so combining or distributing Plus payloads with that host still requires a separate compatibility and distribution review. A separate repository or `.akatsubakiPI` archive does not by itself establish legal separation. The plan distinguishes licence compatibility from iOS platform support and records the required provenance, security and acceptance gates.
 
 See the **[full integration plan](docs/plan.md)** for the component-by-component roadmap and implementation checklist.
 
