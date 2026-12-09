@@ -34,8 +34,9 @@ The root manifest.json is UTF-8 JSON. Version 1 requires these fields:
 | minimumHostVersion | string | Minimum compatible Akatsubaki version |
 | entryKind | string | Declared payload kind; must be supported by host |
 | capabilities | array of strings | Requested versioned bridge capabilities |
+| license | string | SPDX identifier for the package's declared licence |
 
-Optional fields may include description, publisher, homepage, icon, supportedPlatforms, maximumBridgeVersion, dependencies, checksums, and license.
+Optional fields may include description, publisher, homepage, icon, supportedPlatforms, maximumBridgeVersion, dependencies and checksums.
 
 Example manifest:
 
@@ -47,6 +48,7 @@ Example manifest:
       "minimumHostVersion": "1.0.0",
       "entryKind": "resource-bundle",
       "capabilities": ["input.layout.v1", "hud.overlay.v1"],
+      "license": "GPL-3.0-or-later",
       "supportedPlatforms": ["ios"]
     }
 
@@ -63,7 +65,7 @@ Unknown optional fields should be ignored for forward compatibility. Unknown req
 5. **Manifest validation:** require exactly one root manifest.json; parse strictly; validate required fields, identifiers, versions, payload declaration, and capability requests.
 6. **Compatibility checks:** check host version, platform, bridge API versions, dependencies, and each requested capability before installation.
 7. **Integrity and provenance:** verify declared per-file digests when present. A digest detects changes relative to a trusted manifest, but does not authenticate the publisher. Publisher signatures and key distribution require a separately specified signing scheme. Do not treat unsigned packages as publisher-authenticated.
-8. **Licence review:** retain bundled licence texts and notices. Record package identity, source/provenance metadata, and declared SPDX identifiers where available. Do not silently relicense payloads.
+8. **Licence review:** require a valid SPDX `license` identifier for the package's own code; retain applicable licence texts and copyright notices in `Licenses/` and provide a `THIRD_PARTY_NOTICES.md` inventory for every bundled third-party component. Record exact source revisions and provenance. The manifest declaration does not override file-level or dependency licences, and must not claim GPL-3.0-or-later for third-party material that is GPL-3.0-only or differently licensed. Do not silently relicense payloads.
 9. **Staging:** extract only validated regular files into a temporary app-controlled staging directory. Never execute code during import. Commit the staged package atomically only after all checks pass; clean up on failure.
 10. **Registration:** register the plugin as inactive. Host activation and permission flows decide whether it can run.
 
@@ -125,3 +127,9 @@ The importer is not complete until tests cover:
 The host and plugin repositories must agree on the final manifest schema, capability registry, payload kinds, archive limits, signing/trust model, plugin storage location, update policy, and supported iOS extension mechanism.
 
 Until those decisions are implemented and tested, this document is a format contract proposal—not a claim that the importer already exists.
+
+## 9. Project and package licence boundaries
+
+Akatsubaki Plus's original project code is licensed under GPL-3.0-or-later. Each package must declare the licence of its own original code in the required manifest `license` field. Third-party components retain their individual licences and notices; a single package-level SPDX identifier is not a substitute for a complete dependency inventory.
+
+Akatsubaki Emu is a separate GPL-2.0-only host. A Plus package being GPL-3.0-or-later does not by itself establish that the package can be combined with, linked into, or distributed as part of the host. Keep such packages quarantined until the exact code relationship, distribution form, permissions and complete licence closure have been reviewed. The package format must never be used to evade licence terms or platform code-signing restrictions.
