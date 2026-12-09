@@ -214,6 +214,7 @@ The following projects extend the original roadmap. They are classified by actua
 | [MediaPipe](https://github.com/google-ai-edge/mediapipe) | Apache-2.0 | Plus-only evaluation for optional hand/pose tracking; audit model assets, transitive dependencies and iOS performance/permissions. |
 | Valve Steam client, Steamworks components and commercial games | Proprietary terms | External/user-installed only. Do not bundle or redistribute Valve client binaries, games, account data or proprietary SDK payloads in either edition. |
 
+| [a32rt](https://github.com/zw3rk/a32rt) | Apache-2.0 | Plus-only licence candidate for ARM32 Linux guest research; not suitable as a current iOS backend because its host/runtime assumptions are Linux-specific. |
 ### Release-level licence constraints
 
 Plus's own original code remains GPL-3.0-or-later. A release that combines it with a GPL-3.0-only component (for example DroidDeck-derived GPL-3.0 source, WinNative, Bannerlator or GPL-3.0-only DwarFS writer code) may need to be distributed under GPL-3.0-only terms for the combined covered work. Apache-2.0 dependencies can be evaluated with GPL-3.0-or-later Plus code, subject to their notices, patent terms and dependency closure. AGPL-3.0 projects are not automatically accepted into Plus: they may impose AGPL network-copyleft terms on the combined work, so keep McSema and ZinkKrisp out unless the owner explicitly approves that licence consequence. MPL-2.0/StikJIT remains an external handoff/reference unless the exact files and secondary-licence terms are separately reviewed.
