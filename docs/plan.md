@@ -2,7 +2,7 @@
 
 **Status:** Proposed roadmap; none of the components below should be described as integrated until their adapters, builds, tests and runtime acceptance evidence exist.
 
-This plan extends the existing Buto-deck / Akatsubaki plugin project. Preserve the current `.akatsubakiPI` package-format proposal and its fail-closed import, quarantine, licensing and iOS execution rules in [AKATSUBAKIPI-FORMAT.md](AKATSUBAKIPI-FORMAT.md).
+This plan extends the existing Akatsubaki plugin project. Preserve the current `.akatsubakiPI` package-format proposal and its fail-closed import, quarantine, licensing and iOS execution rules in [AKATSUBAKIPI-FORMAT.md](AKATSUBAKIPI-FORMAT.md).
 
 ## 1. Goals
 
