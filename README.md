@@ -18,17 +18,17 @@ See [AKATSUBAKIPI format specification](docs/AKATSUBAKIPI-FORMAT.md) for the pro
 
 ## Integration roadmap
 
-The project roadmap now covers a broader modular gaming and device-integration ecosystem:
+The project roadmap covers a modular gaming and device-integration ecosystem:
 
-- **Host architecture and diagnostics:** optional ARM64e/PAC capability reporting and compatibility diagnostics, gated by the signed host application's supported ABI and APIs.
-
-- **CPU and Windows compatibility:** Madeira FEXCore, Madeira Wine ARM64EC and madeira-d3d12.
-- **Graphics and shaders:** MoltenVK, SPIRV-Cross and the selected Apache-2.0-licensed parts of ANGLE.
-- **Deck interface and input:** DroidDeck, iDeck and AntiMicroX.
+- **Host architecture and diagnostics:** optional ARM64e/PAC capability reporting, limited to capabilities already exposed by a compatible signed host build.
+- **CPU and Windows compatibility:** Madeira FEXCore provenance research, Madeira Wine ARM64EC and madeira-d3d12.
+- **Graphics and shaders:** MoltenVK, SPIRV-Cross, ANGLE component selection, Mesa software-renderer research and Vulkan/Metal feasibility.
+- **Deck interface and input:** DroidDeck, iDeck and AntiMicroX behavior/component evaluation.
 - **XR and tracking:** OpenXR SDK, WiVRn and OpenVINS.
 - **Streaming and device tooling:** Sunshine and Android Debug Bridge (ADB).
+- **Additional runtime/graphics research:** KosmicKrisp, TinyGL, Softpipe, LLVMpipe, Lavapipe, Zink, virglrenderer, and optional CPU/compiler libraries including MIR, QBE, sljit, AsmJit, Capstone, Keystone, blink, libjit, lightrec, libdrc and Musashi.
 
-These are proposed upstream evaluations and integration targets, not currently bundled or working features. The plan defines component boundaries, phased implementation, platform suitability, licensing/security admission gates and acceptance criteria.
+These are proposed evaluations, not bundled or working features. **A plugin is not a licence workaround:** components incompatible with the standalone GPL-2.0-only host must remain external/reference-only unless a qualified review establishes a valid independent distribution arrangement. The plan distinguishes licence compatibility from iOS platform support and records the required provenance, security and acceptance gates.
 
 See the **[full integration plan](docs/plan.md)** for the component-by-component roadmap and implementation checklist.
 
