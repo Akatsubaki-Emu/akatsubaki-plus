@@ -2,6 +2,8 @@
 
 **Status:** Proposed roadmap; none of the components below should be described as integrated until their adapters, builds, tests and runtime acceptance evidence exist.
 
+**Project licence:** Akatsubaki Plus original project code is licensed under **GPL-3.0-or-later**; see the root [LICENSE](../LICENSE). This is independent of the standalone Akatsubaki Emu host, which remains GPL-2.0-only.
+
 This plan extends the existing Akatsubaki plugin project. Preserve the current `.akatsubakiPI` package-format proposal and its fail-closed import, quarantine, licensing and iOS execution rules in [AKATSUBAKIPI-FORMAT.md](AKATSUBAKIPI-FORMAT.md).
 
 ## 1. Goals
@@ -147,37 +149,37 @@ The ARM64e work belongs in the optional Akatsubaki Plus plugin layer, not as a p
 
 ## 5. Licensing and distribution policy
 
-No licence compatibility is implied by this plan. The following checks are mandatory before source is copied, linked, bundled, distributed or exposed through a plugin:
+No third-party licence is changed by this plan. Akatsubaki Plus's own original code is GPL-3.0-or-later. The following checks are mandatory before third-party source is copied, linked, bundled, distributed or exposed through a plugin. A dependency's compatibility with Plus does not automatically establish compatibility with a combined distribution involving the separate GPL-2.0-only Akatsubaki Emu host:
 
-- Madeira FEXCore: verify the exact commit and all Madeira modifications. The main Akatsubaki application has been documented as GPL-2.0-only; GPL-3.0-or-later changes in a FEXCore tree are a hard distribution gate unless a valid, reviewed alternative permission or isolation design exists. A separate archive or plugin extension does not automatically cure combined-work compatibility.
-- Madeira Wine ARM64EC and madeira-d3d12: audit each repository and every submodule/file exception independently. Do not infer licence from the Wine name or another upstream fork.
-- MoltenVK: Apache-2.0 is a separate compatibility gate for a GPL-2.0-only combined application. Do not link or bundle it into that application until the exact distribution arrangement is reviewed and approved.
-- SPIRV-Cross: verify the exact upstream licence and enabled transitive dependency closure, including generated code.
-- ANGLE: select only the specifically identified Apache-2.0-licensed parts requested for evaluation; inventory their file-level licences and complete dependency closure. Apache-2.0 components must remain outside a GPL-2.0-only combined distribution unless qualified review establishes a valid separate permission or distribution boundary. Do not assume that selecting only some ANGLE components makes the combined application licence-compatible.
-- DroidDeck/iDeck, AntiMicroX, OpenXR SDK, WiVRn, OpenVINS, Sunshine and ADB: record their exact licence, notices, patents, bundled dependencies and redistribution obligations individually.
+- Madeira FEXCore: verify the exact commit and all Madeira modifications. GPL-3.0-or-later modifications are within Plus's project-licence family and may be considered for an independently distributed Plus build after provenance, dependency-closure and platform review. They remain incompatible with the separate GPL-2.0-only host if the resulting distribution is one combined work; a plugin archive is not an automatic cure.
+- Madeira Wine ARM64EC and madeira-d3d12: audit each repository and every submodule/file exception independently. LGPL-2.1-or-later material may be compatible with Plus subject to LGPL compliance; GPL-3-affected madeira-d3d12 material may be considered for an independently distributed Plus build under GPL-3.0-or-later. Do not infer licence from the Wine name or another upstream fork.
+- MoltenVK: Apache-2.0 is compatible with GPL-3.0; it may be evaluated for an independently distributed Plus build after exact revision, notices, patent terms and dependency closure are checked. It remains a separate compatibility gate for any combined distribution with the GPL-2.0-only host.
+- SPIRV-Cross: Apache-2.0 is compatible with GPL-3.0; it may be evaluated for an independently distributed Plus build after exact upstream revision, enabled transitive dependency closure and generated code are checked. A combined GPL-2.0-only host distribution remains separately gated.
+- ANGLE: inventory BSD-3-Clause and Apache-2.0 files and their complete dependency closure. Both licence families can be evaluated for a GPL-3.0-or-later Plus distribution; do not infer the licence of the whole tree from selected files. A combined GPL-2.0-only host distribution remains separately gated.
+- DroidDeck/iDeck, AntiMicroX, OpenXR SDK, WiVRn, OpenVINS, Sunshine and ADB: record exact repositories, revisions, licences, notices, patents, bundled dependencies and redistribution obligations individually. GPL-3-compatible and Apache-2.0 material can be considered for Plus; GPL-3-only dependencies may constrain a combined release to GPL-3 rather than later. Platform and runtime gates remain independent.
 - Preserve all upstream copyright and licence notices. Do not relicense third-party code or omit source/relinking obligations where applicable.
 - If an incompatible component is useful only as a protocol reference, design reference or external tool, document that boundary and do not copy/link its code.
 
 ## 5A. Expanded licence and platform routing
 
-The following inventory consolidates additional candidates evaluated for the standalone app and Plus. **Plus is a feature/adapter roadmap, not a licence workaround.** A component incompatible with the GPL-2.0-only host cannot be made compatible merely by putting it in an `.akatsubakiPI` archive, loading it dynamically, placing it in another repository, or calling it a plugin. Do not bundle or distribute incompatible code with the host until a qualified review establishes a valid independent permission and distribution arrangement.
+The following inventory routes candidates between the separate GPL-2.0-only host and GPL-3.0-or-later Plus. Plus's licence permits GPL-3-compatible and Apache-2.0 dependencies to be evaluated for an independent Plus distribution, subject to exact-source and dependency review. **It does not relicense third-party code or cure compatibility with a combined GPL-2.0-only host distribution.** An `.akatsubakiPI` archive, dynamic-loading boundary or separate repository is not by itself proof of legal separation.
 
 | Project / component | Licence/platform screening | Plus disposition |
 |---|---|---|
-| Madeira FEXCore pinned fork | GPL-3.0-or-later changes in pinned core; not cleared for GPL-2.0-only host | Research/provenance record only. Do not ship as plugin payload. Use a separately audited clean MIT FEXCore baseline for the base-app candidate. |
-| Madeira Wine ARM64EC | LGPL-2.1-or-later may be compatible, but fork, ABI support and dependency closure are not verified | Conditional Windows compatibility research; require exact commit/file audit and LGPL compliance before distribution. |
-| madeira-d3d12 | GPL-3-affected fork material / source closure not cleared | Research-only; no bundled plugin payload under current host policy. |
-| MoltenVK | Apache-2.0 | Excluded from combined GPL-2.0-only distribution under current policy. External reference only until permission or a compatible alternative is established. |
-| SPIRV-Cross | Apache-2.0 | External shader-tooling reference only; no bundled or linked payload with the GPL-2.0-only host. |
+| Madeira FEXCore pinned fork | GPL-3.0-or-later changes in pinned core | Candidate for independently distributed Plus builds after exact fork, dependency and iOS audit; do not combine with the GPL-2.0-only host without separate compatibility review. |
+| Madeira Wine ARM64EC | LGPL-2.1-or-later may be compatible; fork, ABI support and dependency closure are not verified | Conditional Plus Windows-compatibility candidate; require exact commit/file audit and LGPL compliance before distribution. Host-combined packaging remains a separate review. |
+| madeira-d3d12 | GPL-3-affected fork material / source closure not cleared | Candidate for independent Plus distribution under GPL-3 terms after exact fork and dependency audit; not automatically distributable with the GPL-2.0-only host. |
+| MoltenVK | Apache-2.0 | Eligible licence family for an independent GPL-3.0-or-later Plus build after exact revision, notices, patent terms and dependency audit; combined host distribution remains gated. |
+| SPIRV-Cross | Apache-2.0 | Eligible licence family for an independent GPL-3.0-or-later Plus build after dependency-closure audit; combined host distribution remains gated. |
 | ANGLE BSD-3-Clause core | Compatible licence family where the complete selected closure is BSD-compatible | Prefer compatible core candidate in the base-app matrix. Plus may hold UI/configuration adapters only; exclude Apache-2.0 and other incompatible third-party components. |
-| ANGLE Apache-2.0 components | Apache-2.0 | Keep outside combined GPL-2.0-only distribution; a subset label is not blanket licence clearance. |
+| ANGLE Apache-2.0 components | Apache-2.0 | Eligible licence family for an independent GPL-3.0-or-later Plus build after per-file and dependency audit; combined host distribution remains gated. |
 | DroidDeck / iDeck | Fork-specific licensing, Android/Linux assumptions and overlap with host UI | Evaluate reusable UI concepts and individually cleared files; no wholesale import. Keep one overlay/navigation system and one input event pipeline. |
-| AntiMicroX | GPL-3.0-or-later | Do not bundle its code with the host. Consider independently implemented compatible controller mapping or protocol/behavior research. |
-| OpenXR SDK | Apache-2.0; SDK alone is not an XR runtime | External API/reference research only under current host policy. A real runtime and target-platform support are separate requirements. |
+| AntiMicroX | GPL-3.0-or-later | Candidate for Plus controller mapping after exact revision, dependency and platform audit; keep combined GPL-2.0-only host distribution separately gated. |
+| OpenXR SDK | Apache-2.0; SDK alone is not an XR runtime | Eligible Plus SDK candidate after exact dependency and platform audit. A real runtime and target-platform support are separate requirements; combined host distribution remains gated. |
 | WiVRn | Platform assumptions and GPL-3-affected distribution review required | Optional external XR streaming/client interoperability research; do not assume Linux/Android stack is an iOS client. |
-| OpenVINS | GPL-3-affected candidate and sensor/platform constraints | External research only; no GPL-3 code in host. Independent tracking requires camera/IMU permission, calibration and timestamp validation. |
-| Sunshine | GPL-3.0-affected host/server project and desktop-oriented responsibilities | Treat as external streaming host/service; do not embed server into iOS process or bundle incompatible code. |
-| ADB | Apache-2.0 | External user-installed Android platform-tools workflow only under current host policy; do not bundle its implementation. Use explicit pairing and command allowlists. |
+| OpenVINS | GPL-3-affected candidate and sensor/platform constraints | Candidate for independent Plus tracking component after exact licence/dependency and sensor/platform audit; not for the GPL-2.0-only host absent separate permission. |
+| Sunshine | GPL-3.0-affected host/server project and desktop-oriented responsibilities | GPL-3-compatible Plus-side interoperability candidate, but retain host/server as an external service unless iOS role and exact source closure are proven; combined host distribution remains gated. |
+| ADB | Apache-2.0 | Eligible Plus-side tooling candidate after exact dependency and platform audit; consider an external user-installed platform-tools workflow first. Use explicit pairing and command allowlists; combined host distribution remains gated. |
 | KosmicKrisp | macOS Apple Silicon / Metal 4 implementation; no established iOS backend | Research/reference only; not an iOS plugin target until upstream supports iOS and exact files are cleared. |
 | Mesa Softpipe | Mixed per-file licensing; compatible files require exact selection | Potential software-rendering adapter; test iOS build feasibility and disable LLVM JIT paths if a no-JIT renderer is required. |
 | Mesa LLVMpipe / Lavapipe | Mixed Mesa licensing plus LLVM/JIT dependencies | Research-only until exact source/dependency closure, executable-memory model and iOS performance are proven. |
@@ -193,7 +195,7 @@ MIR, QBE, sljit, AsmJit, Capstone, Keystone, blink, libjit, lightrec, libdrc, Mu
 
 `[[clang::musttail]]` is a project-authored interpreter technique, not an upstream plugin. Apple `csops`, `CS_DEBUGGED`, EAGL and other SDK interfaces are platform APIs, not redistributable third-party libraries. A `stikdebug://` URL handoff is distinct from copying or bundling any external StikJIT implementation.
 
-**Repository licensing note:** no root `LICENSE` file was present in the inspected Akatsubaki Plus main tree. This roadmap does not grant a licence to Plus source or third-party payloads. Before distributing Plus source or packages, the repository owner must declare the intended project licence and preserve every third-party licence independently.
+**Repository licensing status:** the root `LICENSE` now contains the verbatim GNU GPL version 3 text. Akatsubaki Plus's original project code is declared **GPL-3.0-or-later** in the README. This declaration does not relicense third-party payloads: preserve their original licence texts, copyright notices, patent terms and source obligations. Review the complete dependency closure and the host/plugin distribution boundary before shipping packages.
 
 ## 6. Cross-cutting security and quality requirements
 
