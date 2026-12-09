@@ -15,7 +15,7 @@ See [AKATSUBAKIPI format specification](docs/AKATSUBAKIPI-FORMAT.md) for the pro
 The project roadmap now covers a broader modular gaming and device-integration ecosystem:
 
 - **CPU and Windows compatibility:** Madeira FEXCore, Madeira Wine ARM64EC and madeira-d3d12.
-- **Graphics and shaders:** MoltenVK, SPIRV-Cross and ANGLE.
+- **Graphics and shaders:** MoltenVK, SPIRV-Cross and the selected Apache-2.0-licensed parts of ANGLE.
 - **Deck interface and input:** DroidDeck, iDeck and AntiMicroX.
 - **XR and tracking:** OpenXR SDK, WiVRn and OpenVINS.
 - **Streaming and device tooling:** Sunshine and Android Debug Bridge (ADB).
