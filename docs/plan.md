@@ -215,7 +215,7 @@ The following projects extend the original roadmap. They are classified by actua
 | Valve Steam client, Steamworks components and commercial games | Proprietary terms | External/user-installed only. Do not bundle or redistribute Valve client binaries, games, account data or proprietary SDK payloads in either edition. |
 
 | [a32rt](https://github.com/zw3rk/a32rt) | Apache-2.0 | Plus-only licence candidate for ARM32 Linux guest research; not suitable as a current iOS backend because its host/runtime assumptions are Linux-specific. |
-| [StikDebug](https://github.com/StikDebug/StikDebug) | AGPL-3.0-only | Excluded external debugger/JIT helper. Do not include it in Plus without an explicit owner decision accepting AGPL obligations. |
+| [StikDebug](https://github.com/StikDebug/StikDebug) | AGPL-3.0-or-later | Excluded external debugger/JIT helper. Do not include it in Plus without an explicit owner decision accepting AGPL obligations. |
 | [StikJIT](https://github.com/StikDebug/StikJIT) | MPL-2.0 | External handoff/reference only; no implementation-source reuse until exact file and secondary-licence terms are reviewed. |
 | [MeloNX](https://github.com/emuPlace/MeloNX) | Unverified; the referenced repository path was unavailable during this audit | External iOS-emulator architecture reference only; no source reuse or Plus integration approved. |
 | [Vulkan-Loader](https://github.com/KhronosGroup/Vulkan-Loader) | Apache-2.0 for most files; more-permissive exceptions | Plus-only evaluation for Vulkan runtime dispatch; audit per-file exceptions and dependencies. |
