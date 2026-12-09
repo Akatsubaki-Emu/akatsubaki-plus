@@ -1,6 +1,12 @@
 # Buto-deck
 
-A plugin project for Akatsubaki Emu that enables DroidDeck and iDeck capabilities.
+A plugin project for Akatsubaki Emu that enables DroidDeck and iDeck capabilities. Akatsubaki Emu remains the standalone host application; this repository contains optional extensions and does not replace or fork the core runtime.
+
+## Standalone host boundary
+
+Akatsubaki Emu and its Kenran Butō runtime remain independently usable without Akatsubaki Plus or any third-party plugin. Plugins may add optional interfaces, diagnostics, configuration and host-approved capabilities, but they must not become prerequisites for importing or launching guests.
+
+The planned **ARM64e capability plugin** is an optional host-capability/diagnostics module. It does not turn an `arm64` process into `arm64e`, provide a new executable architecture slice, or deliver native code for dynamic loading. PAC-aware native implementations must be built into a compatible, Apple-signed host release. The base app must retain its normal `arm64` path when this plugin is absent.
 
 ## Plugin package format
 
@@ -13,6 +19,8 @@ See [AKATSUBAKIPI format specification](docs/AKATSUBAKIPI-FORMAT.md) for the pro
 ## Integration roadmap
 
 The project roadmap now covers a broader modular gaming and device-integration ecosystem:
+
+- **Host architecture and diagnostics:** optional ARM64e/PAC capability reporting and compatibility diagnostics, gated by the signed host application's supported ABI and APIs.
 
 - **CPU and Windows compatibility:** Madeira FEXCore, Madeira Wine ARM64EC and madeira-d3d12.
 - **Graphics and shaders:** MoltenVK, SPIRV-Cross and the selected Apache-2.0-licensed parts of ANGLE.
