@@ -197,6 +197,29 @@ MIR, QBE, sljit, AsmJit, Capstone, Keystone, blink, libjit, lightrec, libdrc, Mu
 
 **Repository licensing status:** the root `LICENSE` now contains the verbatim GNU GPL version 3 text. Akatsubaki Plus's original project code is declared **GPL-3.0-or-later** in the README. This declaration does not relicense third-party payloads: preserve their original licence texts, copyright notices, patent terms and source obligations. Review the complete dependency closure and the host/plugin distribution boundary before shipping packages.
 
+## 5B. Additional components identified from the DroidDeck/iDeck ecosystem
+
+The following projects extend the original roadmap. They are classified by actual component role and licence, not by the licence of the app that references them. All remain candidates or references; none is approved for bundling or represented as an iOS-ready backend.
+
+| Project / component | Licence screening | Plus disposition and technical boundary |
+|---|---|---|
+| [WinNative](https://github.com/WinNative-Emu/WinNative) | GPL-3.0 project; component credits identify separately licensed dependencies such as SDL3 (zlib) and MIT frame-generation code | Plus reference-only for Android UX, frame-generation and controller research. Do not wholesale port its Android app or infer that every bundled component is GPL-3.0. |
+| [Bannerlator](https://github.com/The412Banner/Bannerlator) | GPL-3.0 project; individual upstream components retain their own licences | Plus reference-only for Android Wine/Box64 integration, controller support and streaming/game-runtime ideas. Inspect the component-level licence inventory before reusing any file. |
+| [DroidDeck-Components](https://github.com/Droid-Deck/DroidDeck-Components) | Repository build/patch infrastructure is GPL-3.0; published Wine/FEX/DXVK/VKD3D/VR payloads have component-specific licences | Plus research/reference only. Every payload needs its own immutable source revision, checksum, licence and corresponding-source record; the repository licence does not automatically relicense all payloads. |
+| [D7VK](https://github.com/WinterSnowfall/d7vk) | zlib/libpng | Not Plus-only on licence grounds; track in the standard app matrix as a legacy D3D3/5/6/7-to-Vulkan candidate. It still depends on a viable Vulkan backend and Wine/Windows compatibility. |
+| [DwarFS](https://github.com/mhx/dwarfs) reader libraries | MIT for reader libraries; GPL-3.0 for writer/rewrite libraries | MIT reader code may be evaluated for the standard app after dependency review. GPL-3.0 writer/rewrite tools belong only in a separately distributed Plus/build-tool context; never link them into the GPL-2.0-only host. |
+| [uruntime](https://github.com/VHSgunzo/uruntime) | MIT | External packaging reference only: its AppImage/RunImage launch model targets Linux and is not an iOS runtime. No Plus code port is proposed. |
+| Mesa Turnip / Freedreno | Mesa file-level mixed licensing; exact files and patches determine the terms | External Android/Adreno reference only. It targets Adreno/Linux GPU stacks, not Apple's iOS GPU driver interface. Do not package it as an iOS graphics backend. |
+| [OpenCV](https://github.com/opencv/opencv) | Apache-2.0 | Plus-only evaluation for optional camera/image processing; check selected modules, iOS frameworks, binary size, privacy and sensor permission requirements. |
+| [MediaPipe](https://github.com/google-ai-edge/mediapipe) | Apache-2.0 | Plus-only evaluation for optional hand/pose tracking; audit model assets, transitive dependencies and iOS performance/permissions. |
+| Valve Steam client, Steamworks components and commercial games | Proprietary terms | External/user-installed only. Do not bundle or redistribute Valve client binaries, games, account data or proprietary SDK payloads in either edition. |
+
+### Release-level licence constraints
+
+Plus's own original code remains GPL-3.0-or-later. A release that combines it with a GPL-3.0-only component (for example DroidDeck-derived GPL-3.0 source, WinNative, Bannerlator or GPL-3.0-only DwarFS writer code) may need to be distributed under GPL-3.0-only terms for the combined covered work. Apache-2.0 dependencies can be evaluated with GPL-3.0-or-later Plus code, subject to their notices, patent terms and dependency closure. AGPL-3.0 projects are not automatically accepted into Plus: they may impose AGPL network-copyleft terms on the combined work, so keep McSema and ZinkKrisp out unless the owner explicitly approves that licence consequence. MPL-2.0/StikJIT remains an external handoff/reference unless the exact files and secondary-licence terms are separately reviewed.
+
+**No plugin workaround:** Plus's separate GPL-3.0-or-later licence does not make GPL-3/Apache-2.0 code automatically distributable as part of the GPL-2.0-only host. A .akatsubakiPI package, separate repository, dynamic-loading boundary or optional feature flag is not by itself proof of a legally independent work. Do not bundle incompatible payloads in the host's plugin package pending qualified review of the exact code relationship and distribution model.
+
 ## 6. Cross-cutting security and quality requirements
 
 - Pin immutable commits and produce reproducible dependency manifests and build inputs.
